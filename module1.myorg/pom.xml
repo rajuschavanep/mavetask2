@@ -24,6 +24,32 @@
 			 </configuration>
 			
 		</plugin>
+		
+		 <plugin>
+	<groupId>org.apache.maven.plugins</groupId>
+	<artifactId>maven-antrun-plugin</artifactId>
+	<version>3.1.0</version>
+	<executions>
+		<execution>
+			<id>cleanup-logs-after-tests</id>
+			<phase>verify</phase>
+			<goals>
+				<goal>run</goal>
+			</goals>
+			<configuration>
+				<target>
+					<delete>
+						<fileset dir="test-output">
+							<include>**/*.png</include>
+						</fileset>
+					</delete>
+				</target>
+			</configuration>
+		</execution>
+	</executions>
+</plugin>
+
+		
 	</plugins>
 </build>
   
